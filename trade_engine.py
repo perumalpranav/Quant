@@ -2,7 +2,6 @@ import os
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
 
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates    
@@ -15,6 +14,7 @@ from alpaca.trading.client import TradingClient
 from alpaca.trading.requests import MarketOrderRequest
 from alpaca.trading.enums import OrderSide, TimeInForce
 
+load_dotenv()
 
 # =============================================================================
 # STRATEGIES
@@ -44,8 +44,6 @@ def moving_average_crossover(data, short=20, long=100):
 # =============================================================================
 # TRADING SYSTEM
 # =============================================================================
-
-load_dotenv()
 
 class TradingSystem:
 
@@ -124,6 +122,8 @@ class TradingSystem:
 
         strategy_return = (final_strategy_value / initial_capital - 1)
         buy_hold_return = (final_buy_hold_value / initial_capital - 1)
+
+        #TODO: Perhaps output the strategy used, and the parameters that were set
 
         print(f"Initial capital: ${initial_capital:,.2f}")
         print(f"Strategy value:  ${final_strategy_value:,.2f}")
